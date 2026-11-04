@@ -19,6 +19,7 @@ import CarreraSolidaria from './pages/CarreraSolidaria'
 import DiaEsperanza from './pages/DiaEsperanza'
 import Landing from './pages/Landing'
 import ProximosEventos from './components/ProximosEventos'
+import Navidad from './pages/Navidad'
 import Test from './pages/Test'
 
 function Home() {
@@ -121,6 +122,7 @@ const LOCALIZABLE_ROUTES = [
   { path: '/eventos', element: <Eventos /> },
   { path: '/eventos/carrera-solidaria-san-lorenzo-2026', element: <CarreraSolidaria /> },
   { path: '/eventos/dia-de-la-esperanza-2026', element: <DiaEsperanza /> },
+  { path: '/navidad', element: <Navidad /> },
 ]
 
 export default function App() {

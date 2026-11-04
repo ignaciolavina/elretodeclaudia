@@ -438,6 +438,11 @@ const translations = {
       homeCta: 'Ver todos los eventos',
     },
 
+    navidad: {
+      title: 'Navidad',
+      soon: 'Próximamente',
+    },
+
     prensa: {
       sectionLabel: 'Medios',
       title: 'El Reto de Claudia en los medios',
@@ -1265,6 +1270,11 @@ const translations = {
       homeTitle: 'Next event',
       homeSubtitle: 'Join our charity activities and run with us for Claudia.',
       homeCta: 'See all events',
+    },
+
+    navidad: {
+      title: 'Christmas',
+      soon: 'Coming soon',
     },
 
     prensa: {
