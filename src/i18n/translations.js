@@ -473,7 +473,7 @@ const translations = {
 
       approach: {
         sectionLabel: 'Enfoque científico',
-        title: 'Edición genética de precisión con CRISPR',
+        title: 'Edición genética de precisión',
         techTitle: 'Estrategia elegida',
         techParagraphs: [
           'Abordamos la enfermedad mediante edición genética de precisión ("base editing"), que permite corregir errores concretos en el ADN y actuar directamente sobre la causa de la enfermedad, en lugar de limitarse a tratar los síntomas. La edición se realiza con tecnología CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats).',
@@ -1307,7 +1307,7 @@ const translations = {
 
       approach: {
         sectionLabel: 'Scientific approach',
-        title: 'Precision gene editing with CRISPR',
+        title: 'Precision gene editing',
         techTitle: 'Chosen strategy',
         techParagraphs: [
           'We tackle the disease through precision gene editing ("base editing"), which corrects specific errors in the DNA and acts directly on the cause of the disease instead of only treating its symptoms. The editing is carried out using CRISPR technology (Clustered Regularly Interspaced Short Palindromic Repeats).',
