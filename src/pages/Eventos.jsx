@@ -115,7 +115,7 @@ function UpcomingCard({ event, badgeLabel, badgeStyle = 'solidarity' }) {
           <div className="flex flex-wrap gap-3">
             {event.pageHref && (
               <span className="bg-brand-600 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-sm">
-                {d.detailsCta}
+                {event.pageCta?.[lang] || d.detailsCta}
               </span>
             )}
             {event.registerHref && event.registerHref !== '#' && (
@@ -177,7 +177,7 @@ function PastCard({ event, index }) {
         )}
         {event.pageHref ? (
           <span className="text-sm text-brand-600 font-semibold underline underline-offset-2">
-            {d.detailsCta}
+            {event.pageCta?.[lang] || d.detailsCta}
           </span>
         ) : event.infoHref && (
           <a

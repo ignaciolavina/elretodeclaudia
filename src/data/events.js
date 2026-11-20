@@ -543,14 +543,16 @@ export const EVENTS = [
     date: '2026-12-26',
     location: 'Carpa La Bolera, San Lorenzo de El Escorial, Madrid',
     description: {
-      es: 'Show de ilusionismo pensado especialmente para familias y niños en San Lorenzo, combinando entretenimiento y solidaridad durante las fiestas.',
-      en: 'An illusion show aimed especially at families and children in San Lorenzo, combining entertainment and charity during the holidays.',
+      es: 'Espectáculo de magia navideño en familia con Héctor Mancha, Campeón Mundial de Magia. Entradas a la venta en la puerta, desde 1 hora antes del evento.',
+      en: 'A family Christmas magic show with Héctor Mancha, World Magic Champion. Tickets on sale at the door, from 1 hour before the event.',
     },
     image: '/images/events/espectaculo-magia-san-lorenzo-2026.webp',
     status: 'upcoming',
     category: 'solidarity',
     registerHref: null,
     infoHref: null,
+    pageHref: '/magia',
+    pageCta: { es: 'Más info', en: 'More info' },
     organizers: [],
   },
   {

@@ -110,6 +110,14 @@ export default function ProximosEventos() {
               )}
 
               <div className="flex flex-wrap gap-3">
+                {next.pageHref && (
+                  <Link
+                    to={next.pageHref}
+                    className="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm"
+                  >
+                    {next.pageCta?.[lang] || d.detailsCta}
+                  </Link>
+                )}
                 {next.registerHref && next.registerHref !== '#' && (
                   <a
                     href={next.registerHref}
