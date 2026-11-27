@@ -3,3 +3,9 @@ dist
 .env
 .DS_Store
 .claude/worktrees/
+
+# Skills de Claude y archivos de trabajo de la skill de taste
+.agents/
+.claude/skills/
+.taste-skill/
+skills-lock.json
