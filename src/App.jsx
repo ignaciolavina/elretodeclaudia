@@ -50,7 +50,7 @@ function Home() {
   )
 }
 
-const NO_DONATE_BAR_PATHS = ['/donar', '/donate', '/dona', '/landing']
+const NO_DONATE_BAR_PATHS = ['/donar', '/donate', '/dona', '/landing', '/navidad']
 
 function StickyDonateBar() {
   const location = useLocation()
