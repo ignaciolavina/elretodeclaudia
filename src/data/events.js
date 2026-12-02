@@ -518,6 +518,26 @@ export const EVENTS = [
     organizers: [],
   },
   {
+    slug: 'concierto-coral-26-diciembre-2026',
+    title: {
+      es: 'Concierto solidario — Agrupación Coral Iter',
+      en: 'Charity Concert — Agrupación Coral Iter',
+    },
+    date: '2026-12-26',
+    time: '20:30',
+    location: 'Parroquia del Santísimo Sacramento (Sacramentinos), C/ del Alcalde Sainz de Baranda 3, Madrid',
+    description: {
+      es: 'Concierto solidario «El Reto de Claudia» con la Agrupación Coral Iter, tras la misa de las 20:00 h. A favor de la investigación de la enfermedad de Claudia.',
+      en: 'Charity concert “El Reto de Claudia” with the Agrupación Coral Iter, after the 8:00 PM mass. Supporting research into Claudia’s disease.',
+    },
+    image: '/images/events/concierto-coral-26-diciembre-2026.webp',
+    status: 'upcoming',
+    category: 'solidarity',
+    registerHref: null,
+    infoHref: null,
+    organizers: [],
+  },
+  {
     slug: 'espectaculo-magia-san-lorenzo-2026',
     title: {
       es: 'Espectáculo de magia — San Lorenzo',
