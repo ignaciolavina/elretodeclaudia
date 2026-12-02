@@ -544,6 +544,7 @@ export const EVENTS = [
       en: 'Magic Show — San Lorenzo',
     },
     date: '2026-12-26',
+    time: '18:30',
     location: 'Carpa La Bolera, San Lorenzo de El Escorial, Madrid',
     description: {
       es: 'Espectáculo de magia navideño en familia con Héctor Mancha, Campeón Mundial de Magia. Entradas a la venta en la puerta, desde 1 hora antes del evento.',

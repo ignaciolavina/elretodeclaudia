@@ -11,7 +11,7 @@ const MAGO_WEB = 'https://hectormancha.com/'
 const MAGO_IG = 'https://www.instagram.com/hector.mancha/'
 
 const SEO_TITLE = 'Espectáculo de magia navideño con Héctor Mancha — El Reto de Claudia'
-const SEO_DESC = 'Sábado 26 de diciembre de 2026 en la Carpa La Bolera, San Lorenzo de El Escorial. Magia en familia con Héctor Mancha, Campeón Mundial de Magia, a beneficio de El Reto de Claudia.'
+const SEO_DESC = 'Sábado 26 de diciembre de 2026, 18:30 h, en la Carpa La Bolera, San Lorenzo de El Escorial. Magia en familia con Héctor Mancha, Campeón Mundial de Magia, a beneficio de El Reto de Claudia.'
 
 const COPY = {
   es: {
@@ -22,7 +22,7 @@ const COPY = {
     detailsTitle: 'Detalles del evento',
     donaCta: 'Dona ahora',
     dateLabel: 'Cuándo',
-    date: 'Sábado, 26 de diciembre de 2026',
+    date: 'Sábado, 26 de diciembre de 2026 · 18:30 h',
     placeLabel: 'Dónde',
     place: 'Carpa La Bolera, San Lorenzo de El Escorial, Madrid',
     mapsCta: 'Cómo llegar',
@@ -65,7 +65,7 @@ const COPY = {
     detailsTitle: 'Event details',
     donaCta: 'Donate now',
     dateLabel: 'When',
-    date: 'Saturday, 26 December 2026',
+    date: 'Saturday, 26 December 2026 · 6:30 PM',
     placeLabel: 'Where',
     place: 'Carpa La Bolera, San Lorenzo de El Escorial, Madrid',
     mapsCta: 'Get directions',
