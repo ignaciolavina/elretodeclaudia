@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { useLanguage } from '../context/LanguageContext'
 
-const POSTER = '/images/events/espectaculo-magia-san-lorenzo-2026.webp'
+const POSTER = '/images/events/IMG-20261209-WA0016.jpg'
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Carpa+La+Bolera+San+Lorenzo+de+El+Escorial'
 const MAGO_WEB = 'https://hectormancha.com/'
 const MAGO_IG = 'https://www.instagram.com/hector.mancha/'
