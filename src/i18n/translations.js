@@ -202,6 +202,19 @@ const translations = {
       badge: 'Ayuda a Claudia',
       title: 'Únete al reto',
 
+      progress: {
+        raised: 'Recaudado',
+        nextGoal: 'Próximo hito',
+        aria: 'Progreso hacia el próximo hito de recaudación',
+        infoLabel: 'Ver en qué se invertirá el próximo hito',
+        modalTitle: 'En qué se invertirá el próximo hito',
+        close: 'Cerrar',
+        items: [
+          'Pagos al equipo investigador.',
+          'Pagos a la empresa que se está encargando de generar los ratones con la mutación de Claudia, para toda la fase científica y de experimentación.',
+        ],
+      },
+
       directDonation: {
         title: 'Dona sin desgravarte',
         subtitle: 'Dona sin desgravarte',
@@ -1034,6 +1047,19 @@ const translations = {
     donar: {
       badge: 'Help Claudia',
       title: 'Join Claudia\'s mission',
+
+      progress: {
+        raised: 'Raised so far',
+        nextGoal: 'Next milestone',
+        aria: 'Progress towards the next fundraising milestone',
+        infoLabel: 'See what the next milestone will fund',
+        modalTitle: 'What the next milestone will fund',
+        close: 'Close',
+        items: [
+          'Payments to the research team.',
+          'Payments to the company generating the mice carrying Claudia\'s mutation, for the entire scientific and experimental phase.',
+        ],
+      },
 
       directDonation: {
         title: 'Support Claudia',

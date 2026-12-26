@@ -16,6 +16,10 @@ import { useLanguage } from '../context/LanguageContext'
 
 const IBAN = 'ES6130581929452720018539'
 
+// Barra de progreso: actualizar estas dos cifras (en euros) cuando cambie la recaudación
+const RAISED_AMOUNT = 272000
+const NEXT_GOAL_AMOUNT = 500000
+
 const ONCE_AMOUNTS = [
   { amount: '10 €', href: 'https://buy.stripe.com/9B600d3p4fAc2ic3Vr4F207' },
   { amount: '20 €', href: 'https://buy.stripe.com/aFa8wJ3p4ew87Cw2Rn4F208' },
@@ -186,6 +190,138 @@ function TaxCard({ d, donationAmount, setDonationAmount }) {
         </div>
       )}
     </div>
+  )
+}
+
+function DonationProgress({ d, lang }) {
+  const [animate, setAnimate] = useState(false)
+  const [showInfo, setShowInfo] = useState(false)
+  const pct = Math.min(100, Math.round((RAISED_AMOUNT / NEXT_GOAL_AMOUNT) * 100))
+  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'es-ES', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  })
+  const p = d.progress
+
+  useEffect(() => {
+    const id = setTimeout(() => setAnimate(true), 150)
+    return () => clearTimeout(id)
+  }, [])
+
+  useEffect(() => {
+    if (!showInfo) return
+    const onKey = e => { if (e.key === 'Escape') setShowInfo(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showInfo])
+
+  const raisedBlock = (
+    <div className="text-left">
+      <p className="text-[10px] sm:text-xs text-gray-500 uppercase tracking-widest font-semibold leading-none">{p.raised}</p>
+      <p className="flex items-center gap-2 mt-0.5">
+        <span className="text-lg sm:text-2xl font-bold text-brand-700 leading-tight">{fmt.format(RAISED_AMOUNT)}</span>
+        <span className="text-[11px] sm:text-sm font-bold text-brand-700 bg-brand-100 rounded-full px-2 py-0.5 leading-none">
+          {lang === 'en' ? `${pct}%` : `${pct} %`}
+        </span>
+      </p>
+    </div>
+  )
+
+  const goalBlock = (
+    <div className="text-right">
+      <p className="flex items-center justify-end gap-1 text-[10px] sm:text-xs text-gray-500 uppercase tracking-widest font-semibold leading-none">
+        {p.nextGoal}
+        <button
+          type="button"
+          onClick={() => setShowInfo(true)}
+          aria-label={p.infoLabel}
+          aria-haspopup="dialog"
+          className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-brand-300 text-brand-600 hover:bg-brand-100 transition-colors text-[10px] font-bold normal-case tracking-normal leading-none"
+        >
+          i
+        </button>
+      </p>
+      <p className="text-lg sm:text-2xl font-bold text-gray-700 leading-tight mt-0.5">{fmt.format(NEXT_GOAL_AMOUNT)}</p>
+    </div>
+  )
+
+  const bar = (
+    <div
+      role="progressbar"
+      aria-label={p.aria}
+      aria-valuemin={0}
+      aria-valuemax={NEXT_GOAL_AMOUNT}
+      aria-valuenow={RAISED_AMOUNT}
+      className="h-1.5 sm:h-2.5 rounded-full bg-brand-100 overflow-hidden"
+    >
+      <div
+        className="h-full rounded-full bg-brand-600 transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+        style={{ width: animate ? `${pct}%` : '0%' }}
+      />
+    </div>
+  )
+
+  return (
+    <>
+      <div className="bg-white rounded-2xl border border-brand-100 shadow-sm px-4 py-2.5 sm:px-6 sm:py-4 mb-5 sm:mb-10">
+        {/* Móvil: cifras arriba y barra fina debajo */}
+        <div className="sm:hidden">
+          <div className="flex items-end justify-between gap-4">
+            {raisedBlock}
+            {goalBlock}
+          </div>
+          <div className="mt-1.5">{bar}</div>
+        </div>
+        {/* Escritorio: cifra, barra a todo lo ancho y objetivo en una sola fila */}
+        <div className="hidden sm:flex items-center gap-6">
+          {raisedBlock}
+          <div className="flex-1">{bar}</div>
+          {goalBlock}
+        </div>
+      </div>
+
+      {showInfo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setShowInfo(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={p.modalTitle}
+            className="bg-white rounded-3xl shadow-xl max-w-md w-full p-7 relative max-h-[90vh] overflow-y-auto"
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowInfo(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+              aria-label={p.close}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <h3 className="font-serif text-xl font-semibold text-gray-900 mb-1 pr-6">{p.modalTitle}</h3>
+            <p className="text-sm text-gray-500 mb-5">
+              {fmt.format(NEXT_GOAL_AMOUNT)}
+            </p>
+
+            <ul className="space-y-3">
+              {p.items.map((item, i) => (
+                <li key={i} className="flex gap-3 bg-brand-50 border border-brand-100 rounded-2xl px-4 py-3">
+                  <span className="flex-shrink-0 w-5 h-5 rounded-full bg-brand-200 text-brand-700 text-xs font-bold flex items-center justify-center mt-0.5">
+                    {i + 1}
+                  </span>
+                  <p className="text-sm text-gray-700 leading-relaxed">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -413,7 +549,7 @@ export default function Donar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Encabezado */}
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8">
             <span className="text-brand-600 text-sm font-semibold uppercase tracking-widest">
               {d.badge}
             </span>
@@ -421,6 +557,9 @@ export default function Donar() {
               {d.title}
             </h1>
           </div>
+
+          {/* Progreso de recaudación */}
+          <DonationProgress d={d} lang={lang} />
 
           {/* Desgravación + Donación directa — solo mobile */}
           <div className="lg:hidden space-y-6 mb-8">
