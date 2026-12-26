@@ -16,7 +16,9 @@ import { useLanguage } from '../context/LanguageContext'
 
 const IBAN = 'ES6130581929452720018539'
 
-// Barra de progreso: actualizar estas dos cifras (en euros) cuando cambie la recaudación
+// Barra de progreso: poner SHOW_DONATION_PROGRESS en true para mostrarla de nuevo
+const SHOW_DONATION_PROGRESS = false
+// Actualizar estas dos cifras (en euros) cuando cambie la recaudación
 const RAISED_AMOUNT = 272000
 const NEXT_GOAL_AMOUNT = 500000
 
@@ -559,7 +561,7 @@ export default function Donar() {
           </div>
 
           {/* Progreso de recaudación */}
-          <DonationProgress d={d} lang={lang} />
+          {SHOW_DONATION_PROGRESS && <DonationProgress d={d} lang={lang} />}
 
           {/* Desgravación + Donación directa — solo mobile */}
           <div className="lg:hidden space-y-6 mb-8">
