@@ -6,6 +6,28 @@
   "upcoming": [],
   "media": [
     {
+      "outlet": "Telecinco",
+      "type": "tv",
+      "logoImage": "/images/media/telecinco.svg",
+      "logo": "T5",
+      "logoColor": "#0E63B8",
+      "url": "https://www.instagram.com/reel/Dha9iUoEj_I/",
+      "date": "26/12/2026",
+      "quote": "Recaudar tres millones de euros para la terapia génica que necesita Claudia, un reto para esta Navidad: \"Ver cómo Claudia ha perdido tanto duele mucho\"",
+      "quoteEn": "Raising three million euros for the gene therapy Claudia needs, a challenge for this Christmas: \"Seeing how much Claudia has lost hurts a lot\""
+    },
+    {
+      "outlet": "Onda Cero",
+      "type": "radio",
+      "logoImage": "/images/media/onda-cero.svg",
+      "logo": "ONDA",
+      "logoColor": "#0058a3",
+      "url": "/audio/onda-cero-reto-de-claudia.mp3",
+      "date": "22/12/2026",
+      "quote": "Ignacio Laviña explica cómo avanza la terapia génica de Claudia y pide ayuda para financiar los 3 millones de euros: \"Cualquier aportación, aunque sea el equivalente al café con leche de un día, es bienvenida\"",
+      "quoteEn": "Ignacio Laviña explains how Claudia's gene therapy is progressing and asks for help to fund the 3 million euros: \"Any contribution, even the equivalent of a cup of coffee, is welcome\""
+    },
+    {
       "outlet": "esRadio",
       "type": "radio",
       "logoImage": "/images/media/esradio.svg",
